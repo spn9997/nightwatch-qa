@@ -1,0 +1,17 @@
+[Unit]
+Description=NightWatch QA 6-hour unattended run (Night Shift hackathon)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hatch/workspace/revenue/competitions-2026-12-19/nightshift
+ExecStart=/usr/bin/node scripts/night-shift.mjs --hours 6 --interval-min 10
+Restart=on-failure
+RestartSec=30
+TimeoutStopSec=15
+KillMode=control-group
+StandardOutput=append:/home/hatch/workspace/revenue/competitions-2026-12-19/nightshift/runs/night-shift-stdout.log
+StandardError=append:/home/hatch/workspace/revenue/competitions-2026-12-19/nightshift/runs/night-shift-stdout.log
+
+[Install]
+WantedBy=default.target
