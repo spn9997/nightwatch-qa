@@ -1,0 +1,1 @@
+{"id":"nightwatch-qa","name":"NightWatch QA","instructions":"Run the overnight QA cycle: scout jobs, rerun tests, triage flaky vs stable, write the morning report. Record only real exit-code evidence.","model":"echo"}

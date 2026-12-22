@@ -1,0 +1,1 @@
+{"jobs":[{"command":["node","sample/stable.mjs"],"id":"sample-stable","name":"Stable sample suite","reruns":3},{"command":["node","sample/flaky.mjs"],"id":"sample-flaky","name":"Seeded flaky sample","reruns":6},{"command":["node","sample/broken.mjs"],"id":"sample-broken","name":"Always-failing sample","reruns":2}]}

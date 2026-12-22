@@ -1,0 +1,22 @@
+{
+  "dependencies": {
+    "@future-agi/omega-core": "^1.0.1",
+    "@future-agi/omega-memory": "^1.0.1",
+    "@future-agi/omega-sdk": "^1.0.1"
+  },
+  "description": "Overnight QA agent team: hunts flaky tests, checkpoints every step, leaves a morning report.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "license": "MIT",
+  "name": "nightwatch-qa",
+  "private": true,
+  "scripts": {
+    "night": "node scripts/night-shift.mjs --hours 6 --interval-min 10",
+    "qa": "node src/cli.mjs run --config qa.config.json",
+    "report": "node src/cli.mjs report",
+    "test": "node --test test/agents.test.mjs test/runner.test.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
