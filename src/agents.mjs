@@ -8,8 +8,12 @@ export function scout(config) {
 
 // Agent 2 - Runner: executes one job reruns times, records every attempt.
 export function runJob(job, { cwd = process.cwd(), timeoutMs = 60000 } = {}) {
+  const reruns = job.reruns ?? 1;
+  if (!Number.isSafeInteger(reruns) || reruns < 1) {
+    throw new RangeError("reruns must be a positive safe integer");
+  }
   const attempts = [];
-  for (let i = 0; i < (job.reruns ?? 1); i++) {
+  for (let i = 0; i < reruns; i++) {
     const started = Date.now();
     const r = spawnSync(job.command[0], job.command.slice(1), { cwd, encoding: "utf8", timeout: timeoutMs });
     attempts.push({ attempt: i + 1, exitCode: r.status ?? -1, ms: Date.now() - started,

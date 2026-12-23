@@ -38,6 +38,8 @@ node src/cli.mjs report                    # reprint the morning report
 
 Point it at a real repo by editing `qa.config.json`: each job is any command
 (e.g. `["npm", "test"]`, `["npx", "playwright", "test"]`) plus a rerun count.
+Rerun counts must be positive safe integers; omitted or `null` counts default to 1.
+Invalid counts are rejected before the job executes.
 The shipped sample includes a stable suite, a seeded flaky test (fails every
 3rd run, so demos reproduce), and an always-failing test.
 
